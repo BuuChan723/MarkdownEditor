@@ -129,7 +129,7 @@ document.addEventListener("click", (event) => {
 document.querySelector("#saveBtn").addEventListener("click", saveMarkdown);
 document.querySelector("#tidyBtn").addEventListener("click", tidyMarkdown);
 
-editor.addEventListener("input", updateAll);
+editor.addEventListener("input", () => updateAll());
 editor.addEventListener("select", updateSelectionInfo);
 editor.addEventListener("keyup", updateSelectionInfo);
 editor.addEventListener("mouseup", updateSelectionInfo);
@@ -326,7 +326,7 @@ function updateChecks(message) {
   const checks = inspectMarkdown(editor.value);
   checkList.innerHTML = "";
 
-  if (message) {
+  if (typeof message === "string" && message) {
     checkList.appendChild(createCheckItem(message, "good"));
   }
 
